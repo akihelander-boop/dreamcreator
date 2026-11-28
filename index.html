@@ -161,7 +161,11 @@ const PRICING_CONFIG = {
   //              esimerkiksi '358401234567'
   //   email    = sähköpostiosoite
   // Jos molemmat ovat tyhjiä, painike avaa verkkosivun (cta.url) kuten ennenkin.
-  lead: { whatsapp: '', email: '' },
+  lead: { whatsapp: '', email: 'hello@globalcatamarans.com' },
+
+  // SOVELLUKSEN OSOITE: näkyy kutsukuvan alareunassa. Vaihda, kun oma osoite
+  // (esimerkiksi dream.globalcatamarans.com) on otettu käyttöön.
+  appAddress: 'akihelander-boop.github.io/dreamcreator',
 
   // TARINA: taustaäänet (aallot ja pehmeä sointu). false = pois päältä.
   storyAmbience: true,
@@ -172,8 +176,12 @@ const PRICING_CONFIG = {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Build your dream catamaran | Global Catamarans</title>
 <meta name="description" content="Build your dream catamaran step by step, watch her take shape on screen, get an indicative price and turn her into a short story with an invitation you can send.">
-<meta property="og:title" content="Build your dream catamaran">
-<meta property="og:description" content="Build your dream catamaran step by step and turn her into a short story you can share.">
+<meta property="og:title" content="A cabin with your name on it">
+<meta property="og:description" content="Watch the story, then build your own dream catamaran.">
+<meta property="og:image" content="https://akihelander-boop.github.io/dreamcreator/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#06182b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b2a47'/%3E%3Cpath d='M17 4v18H7z' fill='%23fff'/%3E%3Cpath d='M19 9v13h7z' fill='%23dcc08c'/%3E%3Cpath d='M4 25h24' stroke='%232aa6a1' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -379,7 +387,10 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}
 .opt-term{display:block;font-size:.8rem;font-weight:600;color:var(--brass);margin:1px 0 3px}
 .opt input:checked+.opt-body .opt-term{color:var(--brass-hi)}
-.panel.on-summary .intro p{display:none}
+.skip-link{display:block;margin-top:12px;background:none;border:0;padding:2px 0;font-size:.92rem;color:var(--sea-deep);text-decoration:underline;text-underline-offset:3px}
+.skip-link:focus-visible,.card-only:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.card-only{display:block;width:100%;margin-top:6px;background:none;border:0;padding:10px 0 0;font-size:.92rem;color:rgba(255,255,255,.9);text-decoration:underline;text-underline-offset:3px}
+.panel.on-summary .intro p,.panel.on-summary .skip-link{display:none}
 .panel.on-summary .intro h1{font-size:clamp(1.3rem,1.9vw,1.7rem);margin:0}
 .panel.on-summary .steps-wrap{margin-top:18px}
 .panel.on-summary .step{margin-top:20px}
@@ -439,15 +450,23 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
 .lead{margin-top:10px}
 .lead p{margin:0 0 8px;font-size:.84rem;color:rgba(255,255,255,.82)}
 #imIn{width:100%;font-size:1.1rem;padding:16px}
-#sCity{opacity:0;transition:opacity 1.6s ease}
-.k-grey #sCity{opacity:1}
-.reset #sCity{transition:none}
-.k-grey #sSun{transform:none!important;transition:none}
-.k-grey .rain{animation:rain .8s linear infinite}
-@keyframes rain{to{transform:translate(-10px,40px)}}
+#sDock{opacity:0}
+.dock #sDock,.harbour #sDock{opacity:1}
+.harbour #sDock{transform:translateX(-620px);transition:transform 6.5s ease-in}
+.harbour #sLine{opacity:0}
+#sDeck,#sHullClose{opacity:0;transition:opacity 1.2s ease,transform 1.8s ease-in-out}
+.deck #sDeck,.hullclose #sHullClose{opacity:1}
+.deck #sHeel,.hullclose #sHeel{opacity:0}
+.deck #sWorld{transform:translateY(-150px)}
+.imin #sHullClose{transform:translateY(-250px)}
+.lateLit{opacity:0;transition:opacity 1.8s ease .3s}
+.imin .lateLit{opacity:1}
+.steam{animation:steam 2.8s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-12px)}}
+.refl{animation:refl 3.2s ease-in-out infinite alternate}
+@keyframes refl{to{transform:translateX(7px)}}
 .lit-new{animation:litNew 1.8s ease both}
 @keyframes litNew{0%{opacity:0}60%{opacity:1}}
-#storySvg.lift #sWorld{transform:translateY(-330px) scale(1.2);transition:transform 2.4s ease-in-out}
 #storySvg .sky,#storySvg .tint,#sStars,#sMoon,#sAurora{opacity:0;transition:opacity 1.8s ease}
 #storySvg.k-dawn .sky-dawn,#storySvg.k-day .sky-day,#storySvg.k-sunset .sky-sunset,#storySvg.k-night .sky-night{opacity:1}
 #storySvg.k-dawn .tint-dawn{opacity:.9}
@@ -472,13 +491,13 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
 .harbour #sHarbour{opacity:1;transform:translateX(-120px);transition:transform 9s linear}
 #sBeam{opacity:0}
 .k-night #sBeam{opacity:1}
-.reset #sIsle,.reset #sSun,.reset #sWorld,.reset #sHeel{transition:none}
+.reset #sIsle,.reset #sSun,.reset #sWorld,.reset #sHeel,.reset #sDock,.reset #sDeck,.reset #sHullClose{transition:none}
 .warm #isleNorth,.north #isleWarm{display:none}
 #sWorld{transform-origin:360px 760px;transition:transform 8s ease-in-out}
 .sea #sWorld{transform:scale(1.07)}
 .ev-dolphins #sWorld,.ev-whale #sWorld{transform:scale(1.1) translateY(-20px)}
 .isle.k-night #sWorld{transform:scale(1.05)}
-#sHeel{transform-origin:360px 760px;transition:transform 4.5s ease-in-out}
+#sHeel{transform-origin:360px 760px;transition:transform 4.5s ease-in-out,opacity .9s ease}
 .sea #sHeel{transform:rotate(-1.3deg)}
 .isle #sHeel{transform:translateX(-58px) scale(.78)}
 .pre-harbour #sHeel{transform:translateX(78px) scale(.8)}
@@ -551,7 +570,8 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
   .ev-whale #sFluke,.ev-whale #sHump{animation:none;transform:none}
   .ev-squall #sSquall{animation:none;opacity:0}
   .ev-squall #sRainbow{animation:none;opacity:.85}
-  .ev-stars .shoot,.swim .ring,.invite.in,.k-grey .rain,.lit-new{animation:none}
+  .ev-stars .shoot,.swim .ring,.invite.in,.lit-new,.steam,.refl{animation:none}
+  .steam{opacity:.6}
   *{transition:none!important}
 }
 
@@ -701,6 +721,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
     <header class="intro">
       <h1>Build your dream catamaran</h1>
       <p>Make your choices and watch her take shape. At the end you get a price estimate and a short animated story with an invitation to send.</p>
+      <button type="button" class="skip-link" id="skipToStory">Short on time? Go straight to the story.</button>
     </header>
 
     <nav aria-label="Steps">
@@ -779,7 +800,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
 
         <div class="storybox" id="storyBox">
           <h3>Now invite someone aboard</h3>
-          <p>Your catamaran sails off in a short animated story, told in your own voice. It ends with an invitation you can send.</p>
+          <p>Your catamaran sails off in a half-minute animated story, told in your own voice. It ends with an invitation you can send.</p>
           <div class="pair">
             <div>
               <label for="crewNames">Who is on board? <small>First names, 1 to 4</small></label>
@@ -796,6 +817,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
           <input type="text" id="whyThem" maxlength="70" placeholder="Because you always said someday." autocomplete="off">
           <p class="story-error" id="storyError" role="alert"></p>
           <button type="button" class="btn btn-story" id="storyBtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg>Create your story</button>
+          <button type="button" class="card-only" id="cardOnlyBtn">Or just make the invitation</button>
         </div>
 
         <h3 id="choicesTitle">Your choices</h3>
@@ -845,6 +867,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
         <linearGradient id="sNightSea" gradientUnits="userSpaceOnUse" x1="0" y1="760" x2="0" y2="1300"><stop offset="0" stop-color="#1a4266"/><stop offset=".3" stop-color="#0b2545"/><stop offset="1" stop-color="#030c1c"/></linearGradient>
         <linearGradient id="sBeamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
         <linearGradient id="sGreySky" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="960"><stop offset="0" stop-color="#4d5761"/><stop offset=".7" stop-color="#7d8892"/><stop offset="1" stop-color="#9aa3ab"/></linearGradient>
+        <linearGradient id="sWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8"/><stop offset="1" stop-color="#ffcf78"/></linearGradient>
         <clipPath id="sWhaleClip"><rect x="380" y="620" width="340" height="316"/></clipPath>
         <filter id="sBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
         <filter id="sNight"><feColorMatrix type="matrix" values=".46 0 0 0 0  0 .5 0 0 .01  0 0 .62 0 .05  0 0 0 1 0"/></filter>
@@ -882,6 +905,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
         <path class="tint tint-night sdrift seaShape" fill="url(#sNightSea)"/>
         <g id="sGlintA" class="glint" fill="#fff1c4"><rect x="136" y="774" width="68" height="3" rx="1.5" opacity=".7"/><rect x="148" y="790" width="44" height="3" rx="1.5" opacity=".55"/><rect x="130" y="810" width="80" height="3" rx="1.5" opacity=".4"/><rect x="152" y="836" width="36" height="3" rx="1.5" opacity=".3"/><rect x="140" y="868" width="60" height="3" rx="1.5" opacity=".2"/></g>
         <g id="sGlintB" class="glint" fill="#fff1c4"><rect x="536" y="774" width="68" height="3" rx="1.5" opacity=".7"/><rect x="548" y="790" width="44" height="3" rx="1.5" opacity=".55"/><rect x="530" y="810" width="80" height="3" rx="1.5" opacity=".4"/><rect x="552" y="836" width="36" height="3" rx="1.5" opacity=".3"/><rect x="540" y="868" width="60" height="3" rx="1.5" opacity=".2"/></g>
+        <g id="sDock"></g>
         <g transform="translate(110,935)"><g class="dolphin d1"><path d="M-32,6Q-8,-18 22,-7Q31,-3 35,3Q27,2 20,5Q4,13 -18,9L-31,17L-28,8Z" fill="#4a7696"/><path d="M-3,-10L5,-22L11,-9Z" fill="#3c6382"/><path d="M-12,7Q6,10 22,3Q8,12 -12,9Z" fill="#cfe3ee"/></g></g>
         <g transform="translate(300,985)"><g class="dolphin d2"><path d="M-32,6Q-8,-18 22,-7Q31,-3 35,3Q27,2 20,5Q4,13 -18,9L-31,17L-28,8Z" fill="#4a7696"/><path d="M-3,-10L5,-22L11,-9Z" fill="#3c6382"/><path d="M-12,7Q6,10 22,3Q8,12 -12,9Z" fill="#cfe3ee"/></g></g>
         <g transform="translate(455,915)"><g class="dolphin d3"><path d="M-32,6Q-8,-18 22,-7Q31,-3 35,3Q27,2 20,5Q4,13 -18,9L-31,17L-28,8Z" fill="#4a7696"/><path d="M-3,-10L5,-22L11,-9Z" fill="#3c6382"/><path d="M-12,7Q6,10 22,3Q8,12 -12,9Z" fill="#cfe3ee"/></g></g>
@@ -903,8 +927,9 @@ input[type=range]:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
         </g>
         <g id="sSquall"></g>
         <path id="sWave" class="sdrift" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"/>
-        <g id="sCity"></g>
       </g>
+      <g id="sDeck"></g>
+      <g id="sHullClose"></g>
       <rect id="sDim" x="0" y="0" width="720" height="1280" fill="#030a18"/>
     </svg>
 
@@ -1531,19 +1556,18 @@ function downloadSummary(){
    ========================================================================== */
 const PAUSE_AFTER_SPEECH = 0.6;                       // tauko kertojan jälkeen ennen seuraavaa kohtausta (s)
 const MIN_SCENE = 3.4;                                // kohtauksen vähimmäiskesto (s), jotta kuva ehtii näkyä
-/* Tarinan runko on aina sama: harmaa arki → lähtö → elämää veneessä → kohtaaminen →
-   saapuminen → tyhjä hytti → kutsu. Neljä keskimmäistä arvotaan näistä palikoista
-   (3 × 3 × 4 × 3 = 108 yhdistelmää). cls = taivas (k-...) ja kohtauksen osat,
+/* Tarinan runko on aina sama: vene laiturissa aamulla → lähtö → yksi keskikohtaus →
+   saapuminen → tyhjä hytti → kutsu. Keskikohtaus on joko elämää kannella (lähikuva,
+   3 tekstiä) tai kohtaaminen merellä (4 vaihtoehtoa). Lähtötekstejä on 3 ja saapumisia 3,
+   eli yhdistelmiä on 3 × 7 × 3 = 63. cls = taivas (k-...) ja kohtauksen osat,
    fx = miten vene piirretään. Tekstit ovat storyTexts()-funktiossa. */
-const DEPART = [
-  { key:'dawn',    cls:'k-dawn',              fx:{ sailsDown:true } },
-  { key:'harbour', cls:'k-day harbour sea',   fx:{ underway:true } },
-  { key:'night',   cls:'k-night harbour sea', fx:{ underway:true, night:true } }
-];
+const DOCK   = { cls:'k-dawn dock pre-harbour', fx:{ sailsDown:true } };
+const DEPART = { cls:'k-day harbour sea', fx:{ underway:true } };
+const DEPART_KEYS = ['lines', 'tuesday', 'bow'];
 const LIFE = [
-  { key:'simple', cls:'k-dawn sea',   fx:{ underway:true, chair:true } },
-  { key:'quiet',  cls:'k-day sea',    fx:{ underway:true, chair:true } },
-  { key:'time',   cls:'k-sunset sea', fx:{ underway:true, chair:true } }
+  { key:'simple', cls:'k-dawn deck',   fx:{ underway:true } },
+  { key:'quiet',  cls:'k-day deck',    fx:{ underway:true } },
+  { key:'time',   cls:'k-sunset deck', fx:{ underway:true } }
 ];
 const MEET = [
   { key:'dolphins', cls:'k-day sea ev-dolphins', fx:{ underway:true, chair:true } },
@@ -1556,7 +1580,7 @@ const ARRIVE = [
   { key:'swim',   cls:'k-day isle swim', fx:{ sailsDown:true, chair:true } },
   { key:'night',  cls:'k-night isle',    fx:{ sailsDown:true, night:true, chair:true } }
 ];
-const EMPTY = { cls:'k-night isle', fx:{ sailsDown:true, night:true, chair:true, darkCabin:true } };
+const EMPTY = { cls:'k-night hullclose', fx:{ sailsDown:true, night:true } };
 const REPLIES = ["I'm in. When do we leave?", 'Only if I get the sunny cabin.', 'Give me a week to pack.'];
 const NORTH_WORDS = ['norway','lofoten','iceland','greenland','svalbard','alaska','finland','sweden','faroe','arctic','antarctic','patagonia','scotland','shetland','orkney','baltic','helsinki','stockholm','lapland','fjord','denmark','estonia','åland','aland','turku','archipelago sea','newfoundland','labrador','norja','suomi','islanti','ruotsi','saaristo'];
 let sceneIdx = -1, sceneTimer = 0, startTimer = 0, sceneToken = 0, playing = false, soundOn = true, cardCache = null, lastFocus = null, scenes = [];
@@ -1574,7 +1598,7 @@ const themeFor = place => NORTH_WORDS.some(w => place.toLowerCase().indexOf(w) !
 const rand = n => Math.floor(Math.random() * n);
 function rollPick(prev){                               // arpoo palikat; "Another version" vaihtaa jokaisen
   const other = (n, p) => { let v = rand(n); if (prev) while (v === p) v = rand(n); return v; };
-  return { d: other(DEPART.length, prev && prev.d), l: other(LIFE.length, prev && prev.l), m: other(MEET.length, prev && prev.m), e: other(ARRIVE.length, prev && prev.e) };
+  return { d: other(3, prev && prev.d), k: prev ? 1 - prev.k : rand(2), l: other(LIFE.length, prev && prev.l), m: other(MEET.length, prev && prev.m), e: other(ARRIVE.length, prev && prev.e) };
 }
 /* Miehistö puhuu itse: "we", kun nimiä on useita, ja "I", kun nimiä on yksi. */
 function voice(){
@@ -1588,9 +1612,9 @@ function storyTexts(){
   return {
     before: (inv ? inv + '. ' : '') + v.We + ' have been saying "someday" for years.',
     depart: {
-      dawn:    'So ' + v.we + ' stopped saying it. One quiet morning, ' + v.we + ' untied the lines.',
-      harbour: 'So ' + v.we + ' stopped saying it. ' + v.We + ' cast off on an ordinary Tuesday, and the harbour got small behind ' + v.us + '.',
-      night:   'So ' + v.we + ' stopped saying it. ' + v.We + ' slipped out before sunrise, with only the lighthouse watching.'
+      lines:   'So ' + v.we + ' stopped saying it. One quiet morning, ' + v.we + ' untied the lines.',
+      tuesday: 'So ' + v.we + ' stopped saying it. ' + v.We + ' cast off on an ordinary Tuesday, and the harbour got small behind ' + v.us + '.',
+      bow:     'So ' + v.we + ' stopped saying it. No big plan. Just the lines off, and the bow pointed out to sea.'
     },
     life: {
       simple: 'Out here the days are simple. Coffee at sunrise. Bare feet. Nowhere to be.',
@@ -1613,18 +1637,16 @@ function storyTexts(){
   };
 }
 function buildScenes(){
-  const d = DEPART[story.pick.d], l = LIFE[story.pick.l], m = MEET[story.pick.m], e = ARRIVE[story.pick.e], t = storyTexts();
+  const p = story.pick, life = p.k === 0, mid = life ? LIFE[p.l] : MEET[p.m], e = ARRIVE[p.e], t = storyTexts();
   return [
-    { cls:'k-grey ' + preClass(d), fx:d.fx, text:t.before },
-    { cls:d.cls, fx:d.fx, text:t.depart[d.key] },
-    { cls:l.cls, fx:l.fx, text:t.life[l.key] },
-    { cls:m.cls, fx:m.fx, text:t.meet[m.key] },
+    { cls:DOCK.cls, fx:DOCK.fx, text:t.before },
+    { cls:DEPART.cls, fx:DEPART.fx, text:t.depart[DEPART_KEYS[p.d]] },
+    { cls:mid.cls, fx:mid.fx, text:(life ? t.life : t.meet)[mid.key] },
     { cls:e.cls, fx:e.fx, text:t.arrive[e.key] },
     { cls:EMPTY.cls, fx:EMPTY.fx, text:t.empty },
     { cls:EMPTY.cls + ' card', fx:EMPTY.fx, text:t.card, card:true }
   ];
 }
-const preClass = d => d.key === 'dawn' ? 'k-dawn' : d.cls.split(' ')[0] + ' pre-harbour';
 
 /* Taustan osat, jotka rakennetaan kerran */
 function palm(x, y, h, lean){
@@ -1657,27 +1679,69 @@ function buildStoryScenery(){
   for (let i = 0; i < 54; i++){ const big = rnd() > .82;
     stars += '<circle' + (i % 3 === 0 ? ' class="twinkle" style="animation-delay:' + (rnd()*2).toFixed(2) + 's"' : '') + ' cx="' + (rnd()*900 - 90).toFixed(0) + '" cy="' + (rnd()*800 - 140).toFixed(0) + '" r="' + (big ? 2 : 1.1) + '" opacity="' + (.5 + rnd()*.5).toFixed(2) + '"/>'; }
   $('sStars').innerHTML = stars;
-  /* Harmaa arki: sateinen kaupunki, josta tarina alkaa */
-  const blocks = [[-60,150,330],[78,96,470],[168,118,290],[280,84,560],[358,136,380],[488,104,490],[586,126,310],[704,120,430]];
-  let city = '<rect x="-200" y="-400" width="1120" height="2000" fill="url(#sGreySky)"/>', wins = '', glow = '';
-  blocks.forEach((b, i) => {
-    const top = 960 - b[2];
-    city += '<rect x="' + b[0] + '" y="' + top + '" width="' + b[1] + '" height="' + (b[2] + 10) + '" fill="' + (i % 2 ? '#3b444e' : '#454f5a') + '"/>';
-    for (let wy = top + 22; wy < 930; wy += 34) for (let wx = b[0] + 14; wx < b[0] + b[1] - 16; wx += 26){
-      const lit = rnd() > .86;
-      wins += '<rect x="' + wx + '" y="' + wy + '" width="12" height="18" fill="' + (lit ? '#f1cf8a' : '#566270') + '" opacity="' + (lit ? '.85' : '.6') + '"/>';
-      if (lit && wy > 700) glow += '<rect x="' + (wx+2) + '" y="962" width="8" height="' + (60 + Math.round(rnd()*120)) + '" fill="#f1cf8a" opacity=".12"/>';
-    }
-  });
-  let drops = '';
-  for (let i = 0; i < 70; i++) drops += '<path d="M' + Math.round(rnd()*900 - 60) + ',' + Math.round(rnd()*1500 - 200) + 'l-10,40"/>';
-  $('sCity').innerHTML = city + wins + '<rect x="-200" y="960" width="1120" height="640" fill="#2a323b"/>' + glow
-    + '<g class="rain" stroke="#c9d3db" stroke-width="1.5" stroke-linecap="round" opacity=".5">' + drops + '</g>';
+  /* Laituri, jossa vene odottaa tarinan alussa */
+  let piles = '';
+  [-150, -60, 40, 140, 232].forEach(x => { piles += '<rect x="' + x + '" y="746" width="14" height="96" fill="#5a4632"/><rect x="' + (x+3) + '" y="846" width="8" height="46" fill="#5a4632" opacity=".28"/>'; });
+  $('sDock').innerHTML = piles + '<path d="M-260,742H262V758H-260Z" fill="#8a6a45"/><path d="M-260,742H262" stroke="#b9925f" stroke-width="4"/>'
+    + '<path d="M-200,750H250" stroke="#6f5334" stroke-width="1.5" stroke-dasharray="46 4"/>'
+    + '<rect x="234" y="726" width="12" height="16" rx="2" fill="#2b3a4a"/><rect x="230" y="722" width="20" height="6" rx="3" fill="#2b3a4a"/>'
+    + '<path id="sLine" d="M242,730Q268,756 304,722" stroke="#efe6cf" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
   const seaD = wave(761, 3, 120, -320, 1160) + 'V1600H-320Z';
   $('sFront').setAttribute('d', seaD); document.querySelectorAll('.seaShape').forEach(el => el.setAttribute('d', seaD));
   $('sWave').setAttribute('d', wave(761, 3, 120, -320, 1160) + wave(800, 2.6, 120, -280, 1160) + wave(856, 3, 120, -340, 1160) + wave(930, 3.4, 120, -300, 1160) + wave(1030, 4, 120, -360, 1160));
-  $('storyBars').innerHTML = new Array(7).fill('<i><b></b></i>').join('');
+  $('storyBars').innerHTML = new Array(6).fill('<i><b></b></i>').join('');
   $('replies').innerHTML = REPLIES.map((r, i) => '<button type="button" data-reply="' + i + '">' + esc(r) + '</button>').join('');
+}
+/* Lähikuvat: kansi (miehistö ja yksi tyhjä tuoli) ja rungon ikkunat (yksi pimeä).
+   Rakennetaan jokaiselle tarinalle erikseen: tuolien määrä tulee miehistöstä, väri ja nimi veneestä. */
+function buildCloseups(){
+  const crew = Math.min(story.names.length || 1, 3), total = crew + 1, cw = total > 3 ? 112 : 128, gap = total > 3 ? 150 : 172, first = 360 - gap*(total - 1)/2;
+  const HAIR = ['#3a2a1e', '#c9a26a', '#1f1f24'], TOP = ['#2aa6a1', '#e07a5f', '#dcc08c'], SKIN = ['#e8b98f', '#d7a377', '#b98056'], n = v => v.toFixed(0);
+  let rail = '';
+  [30, 195, 360, 525, 690].forEach(x => { rail += 'M' + x + ',930V796'; });
+  let deck = '<path d="' + rail + 'M-40,800H760M-40,866H760" stroke="#f4f7f8" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M-40,930H760V1500H-40Z" fill="#a9825a"/><path d="M-40,931H760" stroke="#f4f7f8" stroke-width="7"/>';
+  for (let y = 978; y < 1500; y += 44) deck += '<path d="M-40,' + y + 'H760" stroke="#8c6a45" stroke-width="2"/>';
+  for (let i = 0; i < total; i++){
+    const cx = first + gap*i, empty = i === total - 1, x = cx - cw/2;
+    if (!empty){
+      deck += '<ellipse cx="' + n(cx) + '" cy="914" rx="' + n(cw*.43) + '" ry="24" fill="' + TOP[i % 3] + '"/><rect x="' + n(cx-9) + '" y="884" width="18" height="20" fill="' + SKIN[i % 3] + '"/>'
+        + '<circle cx="' + n(cx) + '" cy="864" r="27" fill="' + HAIR[i % 3] + '"/>' + (i % 2 ? '<path d="M' + n(cx-27) + ',864Q' + n(cx-30) + ',906 ' + n(cx-20) + ',910H' + n(cx+20) + 'Q' + n(cx+30) + ',906 ' + n(cx+27) + ',864Z" fill="' + HAIR[i % 3] + '"/>' : '');
+    }
+    deck += '<path d="M' + n(x+8) + ',1036L' + n(x-4) + ',1078M' + n(x+cw-8) + ',1036L' + n(x+cw+4) + ',1078" stroke="#f4f7f8" stroke-width="7" stroke-linecap="round"/>'
+      + '<rect x="' + n(x) + '" y="906" width="' + cw + '" height="132" rx="10" fill="' + (empty ? '#fbfcfc' : (i % 2 ? '#1c4f7a' : '#12365a')) + '"/>'
+      + '<rect x="' + n(x) + '" y="950" width="' + cw + '" height="14" fill="' + (empty ? '#dcc08c' : '#f4f7f8') + '" opacity="' + (empty ? '1' : '.85') + '"/>'
+      + '<rect x="' + n(x-6) + '" y="898" width="' + (cw+12) + '" height="12" rx="6" fill="#b58a56"/>';
+    if (!empty){                                       // kahvikuppi käsinojalla
+      const ax = x + cw - 2;
+      deck += '<rect x="' + n(ax) + '" y="972" width="38" height="8" rx="4" fill="#9c7648"/><rect x="' + n(ax+10) + '" y="952" width="17" height="20" rx="4" fill="#fff"/>'
+        + '<path d="M' + n(ax+27) + ',957q8,1 0,10" stroke="#fff" stroke-width="2.6" fill="none"/>'
+        + '<path class="steam" style="animation-delay:' + (i*.7) + 's" d="M' + n(ax+15) + ',946q-6,-9 0,-17q6,-8 0,-16" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }
+  }
+  $('sDeck').innerHTML = '<g transform="translate(0,-120)">' + deck + '</g>';      // nostettu, jotta kuvateksti mahtuu alle
+
+  const hex = C.colors[state.color].hex, dk = isDark(hex), hullA = mix(hex, '#0c1c33', dk ? .3 : .5), hullB = mix(hex, '#050d1a', dk ? .6 : .72), name = state.name.trim();
+  const W = 140, H = 74, Y = 640, lamp = x => '<path d="M' + (x+96) + ',' + (Y+34) + 'l8,-16h20l8,16z" fill="#c98f3d"/><path d="M' + (x+114) + ',' + (Y+34) + 'V' + (Y+H) + '" stroke="#8a5a22" stroke-width="3"/>'
+    + '<path d="M' + (x+16) + ',' + (Y+6) + 'q12,' + (H/2) + ' 0,' + (H-12) + '" stroke="#f0b65a" stroke-width="12" fill="none" opacity=".55" stroke-linecap="round"/>';
+  const lit = (x, late) => '<g' + (late ? ' class="lateLit"' : '') + '><rect x="' + (x-34) + '" y="' + (Y-34) + '" width="' + (W+68) + '" height="' + (H+68) + '" rx="56" fill="#ffcf78" opacity=".24" filter="url(#sBlur)"/>'
+    + '<rect x="' + x + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="26" fill="url(#sWarm)"/>' + lamp(x)
+    + [0,1,2,3].map(j => '<rect class="refl" style="animation-delay:' + (j*.4) + 's" x="' + (x + W/2 - 34 + j*6) + '" y="' + (926 + j*30) + '" width="' + (68 - j*12) + '" height="5" rx="2.5" fill="#ffd98a" opacity="' + (.62 - j*.13).toFixed(2) + '"/>').join('') + '</g>';
+  let hull = '<defs><linearGradient id="hcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + hullA + '"/><stop offset="1" stop-color="' + hullB + '"/></linearGradient>'
+    + '<linearGradient id="hcW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2140"/><stop offset="1" stop-color="#030c1c"/></linearGradient></defs>';
+  let posts = '';
+  [60, 220, 380, 540, 700].forEach(x => { posts += 'M' + x + ',512V418'; });
+  hull += '<path d="' + posts + 'M-40,422H760M-40,466H760" stroke="#aeb9c6" stroke-width="2.6" fill="none" opacity=".7"/>'
+    + '<path d="M-40,518Q360,498 760,510V910H-40Z" fill="url(#hcG)"/><path d="M-40,518Q360,498 760,510" stroke="#7b6447" stroke-width="6" fill="none"/>'
+    + '<path d="M-40,878H760" stroke="' + (dk ? '#c8d2dc' : '#8f7445') + '" stroke-width="6" opacity=".8"/>'
+    + '<rect x="-40" y="905" width="800" height="420" fill="url(#hcW)"/><path d="' + wave(906, 3, 120, -120, 880) + '" fill="none" stroke="#9fc4e0" stroke-opacity=".35" stroke-width="2"/>';
+  [95, 290, 485].forEach((x, i) => {
+    hull += '<rect x="' + x + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="26" fill="#0a1a2e"/><path d="M' + (x+22) + ',' + (Y+18) + 'h44" stroke="#fff" stroke-width="3" opacity=".12" stroke-linecap="round"/>'
+      + lit(x, i === 1)
+      + '<rect x="' + x + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="26" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.5"/>';
+  });
+  if (name) hull += '<text x="98" y="812" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-style="italic" font-size="52" letter-spacing="2" fill="' + (dk ? '#dfe6ee' : '#f1e3c0') + '" opacity=".85">' + esc(name) + '</text>';
+  $('sHullClose').innerHTML = hull;
 }
 function storyBoat(fx){
   const L = state.length * PX_FT, k = Math.min(1.15, 560 / (L + 60));
@@ -1719,7 +1783,7 @@ function startAmbience(){
     const len = actx.sampleRate * 4, buf = actx.createBuffer(1, len, actx.sampleRate), data = buf.getChannelData(0);
     let last = 0; for (let i = 0; i < len; i++){ last = (last + 0.02 * (Math.random()*2 - 1)) / 1.02; data[i] = last * 3.2; }
     const noise = actx.createBufferSource(); noise.buffer = buf; noise.loop = true;
-    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
     const ng = actx.createGain(); ng.gain.value = .55;
     const lfo = actx.createOscillator(); lfo.frequency.value = .11; const lg = actx.createGain(); lg.gain.value = .3; lfo.connect(lg); lg.connect(ng.gain);
     noise.connect(lp); lp.connect(ng); ng.connect(master);
@@ -1733,11 +1797,11 @@ function startAmbience(){
     amb = { master, pad, lp, iv, nodes: [noise, lfo].concat(oscs) };
   } catch (e) { amb = null; }
 }
-function ambienceScene(i){                             // sade alussa, sitten meri ja musiikki
+function ambienceScene(i){                             // meri ja pehmeä sointu
   if (!amb) return;
   try { const t = actx.currentTime;
-    amb.lp.frequency.setTargetAtTime(i === 0 ? 2400 : 520, t, .8);
-    amb.pad.gain.setTargetAtTime(i === 0 ? 0 : .085, t, 1.6); } catch (e) {}
+    amb.lp.frequency.setTargetAtTime(520, t, .8);
+    amb.pad.gain.setTargetAtTime(.085, t, 1.6); } catch (e) {}
 }
 function stopAmbience(){
   if (!amb) return; const a = amb; amb = null; clearInterval(a.iv);
@@ -1780,7 +1844,7 @@ function playStory(){
   scenes = buildScenes(); playing = true;
   $('storyCover').hidden = true; $('storyEnd').hidden = true; $('inviteCard').hidden = true; $('caption').hidden = false; $('shareMore').open = false;
   const svg = $('storySvg');
-  svg.setAttribute('class', 'reset ' + scenes[0].cls + ' ' + story.theme); void svg.getBoundingClientRect();
+  svg.setAttribute('class', 'reset dock pre-harbour ' + story.theme); void svg.getBoundingClientRect();    // aurinko nousee ensimmäisessä kohtauksessa
   startAmbience();
   sceneIdx = -1; nextScene();
 }
@@ -1793,7 +1857,7 @@ function finishStory(){
   $('endSender').hidden = guest; $('endGuest').hidden = !guest; $('imIn').hidden = false; $('replyBox').hidden = true;
   $('leadBox').hidden = guest; $('anotherBtn').hidden = guest;
   $('endTitle').textContent = guest ? crew + ' kept a cabin for you.' : 'Now send it to ' + (inv || 'someone you would take along') + '.';
-  $('endSub').textContent = guest ? 'One tap turns the light on.' : 'The story plays for them just as it did for you.';
+  $('endSub').textContent = guest ? 'One tap turns the light on.' : 'Send the story as a link, or the invitation as a picture.';
   $('leadText').textContent = 'Want to make it real? We find real boats on the market that match her.';
   $('storyDone').textContent = guest ? 'Build your own boat' : 'Back to my boat';
   $('storyFeedback').textContent = ''; $('guestFeedback').textContent = '';
@@ -1804,12 +1868,12 @@ function finishStory(){
 function imIn(){                                        // kutsuttu vastaa: pimeä ikkuna syttyy
   const crew = listNames(story.names);
   $('inviteCard').hidden = true;
-  $('storySvg').setAttribute('class', EMPTY.cls + ' lift ' + story.theme);
-  storyBoat(Object.assign({}, EMPTY.fx, { darkCabin:false, justLit:true }));
+  $('storySvg').setAttribute('class', EMPTY.cls + ' imin ' + story.theme);
   $('imIn').hidden = true; $('replyBox').hidden = false; $('leadBox').hidden = false;
   $('endTitle').textContent = 'The light is on.';
   $('endSub').textContent = 'Now tell ' + crew + ' yourself:';
   $('leadText').textContent = 'Want a boat like this for real? We find real boats on the market that match her.';
+  $('storyCta').textContent = (C.lead && (C.lead.whatsapp || C.lead.email)) ? 'Ask Global Catamarans about a boat like this' : C.cta.text;
   speak('The light is on.');
   $('replies').querySelector('button').focus({ preventScroll: true });
 }
@@ -1819,33 +1883,52 @@ function sendReply(i){
   else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
   $('guestFeedback').textContent = 'Pick the chat with ' + listNames(story.names) + ' and send.';
 }
-function openStory(cover){
+function openStory(mode){                               // true = kansi (jaettu linkki), 'card' = pelkkä kutsu, muuten koko tarina
   lastFocus = document.activeElement;
   $('story').hidden = false; document.body.classList.add('locked');
   story.theme = themeFor(story.place);
-  if (cover){
+  buildCloseups();
+  if (mode === true){
     const e = ARRIVE[story.pick.e], inv = listNames(story.invitees), crew = listNames(story.names);
     playing = false;
     $('storySvg').setAttribute('class', e.cls + ' ' + story.theme);
     storyBoat(e.fx);
     $('caption').hidden = true; $('tapHint').hidden = true; $('storyEnd').hidden = true; $('inviteCard').hidden = true; $('storyCover').hidden = false;
     $('coverTitle').textContent = inv ? inv + ', this is for you' : crew + (story.names.length > 1 ? ' have' : ' has') + ' something for you';
-    $('coverText').textContent = crew + ' made you a short story. It takes under a minute, and it is better with the sound on.';
+    $('coverText').textContent = crew + ' made you a short story. It takes about half a minute, and it is better with the sound on.';
     $('coverPlay').focus({ preventScroll: true });
+  } else if (mode === 'card'){
+    const card = $('inviteCard');
+    scenes = buildScenes();
+    $('storySvg').setAttribute('class', 'reset ' + EMPTY.cls + ' card ' + story.theme);
+    storyBoat(EMPTY.fx);
+    $('storyCover').hidden = true;
+    card.src = cardDataUrl(); card.alt = cardAlt(); card.hidden = false; card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+    finishStory();
   } else { playStory(); $('storyClose').focus({ preventScroll: true }); }
 }
+function resetAll(){                                    // tyhjä pöytä: oletusvene, tyhjät kentät, vaihe 1
+  Object.assign(state, INITIAL);
+  ['crewNames', 'dreamPlace', 'inviteNames', 'whyThem'].forEach(id => { $(id).value = ''; });
+  $('storyError').textContent = '';
+  story.names = []; story.invitees = []; story.place = ''; story.why = ''; story.made = false;
+  renderUI(); tweenLength(); goTo(0);
+}
 function closeStory(){
+  const wasGuest = story.shared;
   clearTimeout(sceneTimer); clearTimeout(startTimer); sceneToken++; playing = false; hush(); stopAmbience();
   $('story').hidden = true; document.body.classList.remove('locked');
   $('storySvg').setAttribute('class', ''); $('inviteCard').hidden = true;
-  if (story.shared){ story.shared = false; if (history.replaceState) history.replaceState(null, '', location.pathname); }
-  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  if (wasGuest){                                        // kutsuttu aloittaa oman veneensä alusta, ei lähettäjän veneestä
+    story.shared = false; if (history.replaceState) history.replaceState(null, '', location.pathname);
+    resetAll(); window.scrollTo(0, 0);
+  } else if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 function scrollToEl(el){
   const top = el.getBoundingClientRect().top + window.scrollY - (mobile.matches ? $('stage').offsetHeight : 0) - 14;
   window.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 }
-function startStoryFromForm(){
+function startStoryFromForm(mode){                      // mode 'card' = pelkkä kutsu ilman tarinaa
   const names = parseNames($('crewNames').value), place = cleanPlace($('dreamPlace').value), err = $('storyError');
   const fail = (msg, id) => { err.textContent = msg; scrollToEl($('storyBox')); $(id).focus({ preventScroll: true }); };
   if (!names.length) return fail('Add at least one first name for the crew.', 'crewNames');
@@ -1853,29 +1936,51 @@ function startStoryFromForm(){
   err.textContent = '';
   story.names = names; story.place = place; story.invitees = parseNames($('inviteNames').value); story.why = cleanWhy($('whyThem').value); story.shared = false;
   story.pick = rollPick(story.made ? story.pick : null); story.made = true; cardCache = null;
-  openStory(false);
+  openStory(mode === 'card' ? 'card' : false);
 }
 
 /* Jakolinkki: valinnat, nimet, paikka ja arvottu tarina kulkevat osoitteen mukana */
-const b64e = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = str => decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/'))));
+/* Lyhyt muoto: 4~valinnat~henkilöt~pituus~tarinan palikat~veneen nimi~miehistö~kohde~kutsutut~oma lause */
+const KEYS = { usage: Object.keys(C.usage), layout: Object.keys(C.layouts), propulsion: Object.keys(C.propulsion), energy: Object.keys(C.energy), color: Object.keys(C.colors) };
+const KEY_ORDER = ['usage', 'layout', 'propulsion', 'energy', 'color'];
+const packText = t => encodeURIComponent(String(t).replace(/[_~]/g, ' ').replace(/\s+/g, ' ').trim().replace(/ /g, '_')).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
+const unpackText = t => decodeURIComponent(t).replace(/_/g, ' ');
 function shareUrl(){
   const p = story.pick;
-  const data = [3, state.usage, state.persons, state.length, state.layout, state.propulsion, state.energy, state.color, state.name.trim(), story.names, story.place, story.invitees, p.d, p.l, p.m, p.e, story.why || ''];
-  return location.href.split(/[?#]/)[0] + '?s=' + b64e(JSON.stringify(data));
+  const parts = ['4', KEY_ORDER.map(k => Math.max(0, KEYS[k].indexOf(state[k]))).join(''), state.persons, state.length, '' + p.d + p.k + p.l + p.m + p.e,
+    packText(state.name), story.names.map(packText).join('.'), packText(story.place), story.invitees.map(packText).join('.'), packText(story.why || '')];
+  const data = parts.join('~').replace(/~+$/, '').replace(/[.!?,']$/, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());   // loppumerkki ei saa pudota linkistä
+  return location.href.split(/[?#]/)[0] + '?s=' + data;
 }
 function loadShared(){
   const m = /[?&]s=([^&#]+)/.exec(location.search); if (!m) return false;
   try {
-    const d = JSON.parse(b64d(m[1])), ver = d[0];
+    const clamp = v => Math.max(C.persons.min, Math.min(C.persons.max, v));
+    if (/^4~/.test(m[1])){                              // nykyinen lyhyt muoto
+      const q = m[1].split('~'), codes = q[1] || '', pk = q[4] || '';
+      const list = v => (v || '').split('.').map(unpackText).map(cleanName).filter(Boolean).slice(0, 4);
+      const names = list(q[6]), place = cleanPlace(unpackText(q[7] || ''));
+      if (!names.length || !place) return false;
+      KEY_ORDER.forEach((k, i) => { const v = KEYS[k][Number(codes.charAt(i))]; if (v && /^\d$/.test(codes.charAt(i))) state[k] = v; });
+      if (/^\d+$/.test(q[2] || '')) state.persons = clamp(Number(q[2]));
+      if (C.lengths[q[3]]) state.length = Number(q[3]);
+      state.name = unpackText(q[5] || '').replace(/[<>]/g, '').slice(0, 18);
+      const n = (i, max) => { const v = Number(pk.charAt(i)); return /^\d$/.test(pk.charAt(i)) && v < max ? v : 0; };
+      story.pick = { d: n(0, 3), k: n(1, 2), l: n(2, LIFE.length), m: n(3, MEET.length), e: n(4, ARRIVE.length) };
+      story.names = names; story.place = place; story.invitees = list(q[8]); story.why = cleanWhy(unpackText(q[9] || ''));
+      story.shared = true; story.made = true; shownL = state.length * PX_FT;
+      return true;
+    }
+    const d = JSON.parse(b64d(m[1])), ver = d[0];       // vanhat linkit (versiot 1–3)
     if (!Array.isArray(d) || [1, 2, 3].indexOf(ver) === -1) return false;
     const list = v => (Array.isArray(v) ? v : []).map(cleanName).filter(Boolean).slice(0, 4);
     const names = list(d[9]), place = cleanPlace(d[10] || '');
     if (!names.length || !place) return false;
     if (C.usage[d[1]]) state.usage = d[1];
-    if (Number.isInteger(d[2])) state.persons = Math.max(C.persons.min, Math.min(C.persons.max, d[2]));
+    if (Number.isInteger(d[2])) state.persons = clamp(d[2]);
     if (C.lengths[d[3]]) state.length = Number(d[3]);
-    if (ver === 3){ if (C.layouts[d[4]]) state.layout = d[4]; } else state.layout = Number(d[4]) >= 4 ? 'charter' : 'owner';   // vanhat linkit: hyttimäärä
+    if (ver === 3){ if (C.layouts[d[4]]) state.layout = d[4]; } else state.layout = Number(d[4]) >= 4 ? 'charter' : 'owner';
     if (C.propulsion[d[5]]) state.propulsion = d[5];
     if (C.energy[d[6]]) state.energy = d[6];
     if (C.colors[d[7]]) state.color = d[7];
@@ -1883,8 +1988,8 @@ function loadShared(){
     const idx = (v, n) => (Number.isInteger(v) && v >= 0 && v < n) ? v : 0;
     story.names = names; story.place = place; story.shared = true; story.made = true;
     story.invitees = ver >= 2 ? list(d[11]) : [];
-    if (ver === 3){ story.pick = { d: idx(d[12], 3), l: idx(d[13], 3), m: idx(d[14], 4), e: idx(d[15], 3) }; story.why = cleanWhy(d[16] || ''); }
-    else { story.pick = { d: ver === 2 ? idx(d[12], 3) : 0, l: 0, m: ver === 2 ? idx(d[13], 4) : 0, e: ver === 2 ? [0, 2, 1][idx(d[14], 3)] : 0 }; story.why = ''; }
+    if (ver === 3){ story.pick = { d: idx(d[12], 3), k: 1, l: idx(d[13], 3), m: idx(d[14], 4), e: idx(d[15], 3) }; story.why = cleanWhy(d[16] || ''); }
+    else { story.pick = { d: 0, k: 1, l: 0, m: ver === 2 ? idx(d[13], 4) : 0, e: ver === 2 ? [0, 2, 1][idx(d[14], 3)] : 0 }; story.why = ''; }
     shownL = state.length * PX_FT;
     return true;
   } catch (e) { return false; }
@@ -1936,7 +2041,7 @@ function inviteSVG(){
     + '<rect x="28" y="' + (WL + 2) + '" width="1024" height="' + (700 - WL) + '" fill="url(#cFront)"/>'
     + '<path d="' + wave(WL + 34, 3, 150, -20, 1200) + wave(WL + 70, 3.5, 150, -80, 1200) + '" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>'
     + '<rect x="28" y="700" width="1024" height="622" fill="#f7f9fa"/><rect x="28" y="697" width="1024" height="5" fill="#dcc08c"/>' + text
-    + '<text x="540" y="1300" text-anchor="middle" font-size="24" ' + sans + ' fill="#8a6a36">Build your own dream catamaran at globalcatamarans.com</text>'
+    + '<text x="540" y="1300" text-anchor="middle" font-size="24" ' + sans + ' fill="#8a6a36">Watch the story and build your own at ' + esc(C.appAddress) + '</text>'
     + '</g></svg>';
 }
 const cardDataUrl = () => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(inviteSVG());
@@ -1990,7 +2095,8 @@ function share(kind){
 
 /* Liidi: "tee tästä totta" -painike vie viestin Global Catamaransille (asetus PRICING_CONFIG.lead) */
 function leadHref(){
-  const L = C.lead || {}, msg = 'Hello Global Catamarans, this is the catamaran I built:\n\n' + summaryText(), enc = encodeURIComponent;
+  const L = C.lead || {}, enc = encodeURIComponent;
+  const msg = (story.shared ? 'Hello Global Catamarans, I was invited aboard this catamaran and would like to talk about one of my own:' : 'Hello Global Catamarans, this is the catamaran I built:') + '\n\n' + summaryText();
   if (L.whatsapp) return 'https://wa.me/' + String(L.whatsapp).replace(/\D/g, '') + '?text=' + enc(msg);
   if (L.email) return 'mailto:' + L.email + '?subject=' + enc('My dream catamaran') + '&body=' + enc(msg);
   return C.cta.url;
@@ -2015,10 +2121,12 @@ $('nextBtn').addEventListener('click', () => goTo(step + 1));
 document.addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b) goTo(Number(b.dataset.goto)); });
 $('copyBtn').addEventListener('click', copySummary);
 $('downloadBtn').addEventListener('click', downloadSummary);
-$('restart').addEventListener('click', () => { Object.assign(state, INITIAL); ['crewNames','dreamPlace','inviteNames','whyThem'].forEach(id => { $(id).value = ''; }); $('storyError').textContent = ''; renderUI(); tweenLength(); goTo(0); });
+$('restart').addEventListener('click', resetAll);
 
 $('storyBtn').addEventListener('click', startStoryFromForm);
 $('storyBtn2').addEventListener('click', startStoryFromForm);
+$('cardOnlyBtn').addEventListener('click', () => startStoryFromForm('card'));
+$('skipToStory').addEventListener('click', () => { goTo(LAST); setTimeout(() => { scrollToEl($('storyBox')); $('crewNames').focus({ preventScroll: true }); }, 60); });
 ['crewNames','dreamPlace','inviteNames','whyThem'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); startStoryFromForm(); } }));
 $('coverPlay').addEventListener('click', playStory);
 $('replayBtn').addEventListener('click', playStory);
